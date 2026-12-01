@@ -40,5 +40,5 @@ plt.title('GSEA (with KEGG gene sets) of DDR pathways in CRISPRko vs CRISPRi cel
 plt.ylabel('')
 plt.xlabel('Normalized Enrichment Score')
 
-plt.savefig("../figures/gsea_results_ddr_pathways_ko_vs_i_with_deseq2_day7_K562_vs_A549_barplot.png",bbox_inches="tight",dpi=600)
-plt.savefig("../figures/gsea_results_ddr_pathways_ko_vs_i_with_deseq2_day7_K562_vs_A549_barplot.pdf",bbox_inches="tight",dpi=600)
+plt.savefig("figures/gsea_results_ddr_pathways_ko_vs_i_with_deseq2_day7_K562_vs_A549_barplot.png",bbox_inches="tight",dpi=600)
+plt.savefig("figures/gsea_results_ddr_pathways_ko_vs_i_with_deseq2_day7_K562_vs_A549_barplot.pdf",bbox_inches="tight",dpi=600)
