@@ -11,8 +11,6 @@ setwd("~/CRISPRko_CRISPRi_Benchmark_PerturbSeq_Manuscript")
 main <- function(samplename) {
   guide_reads_per_cell<-read.csv(paste("GuideReadsPerNondyingCell/",samplename,".csv",sep=""),row.names = 1)
   
-  guide_purity<-apply(guide_reads_per_cell, 2, function(x) max(x, na.rm = TRUE)) /colSums(guide_reads_per_cell,na.rm=TRUE)
-  
   #get data such that each row is a barcode: guide pair 
   guide_reads_per_cell_long<-guide_reads_per_cell
   guide_reads_per_cell_long$GuideID<-rownames(guide_reads_per_cell_long)
@@ -20,7 +18,6 @@ main <- function(samplename) {
   #smallest # guide reads that could be interpreted as native
   guidereadcutoff<-10
   
-  cells_with_guide_purity<- names(guide_purity[guide_purity>0.65])
   maxguidereadcounts<- apply(guide_reads_per_cell, 2, function(x) max(x, na.rm = TRUE))
   cells_with_sufficient_guideguidereads<-names(maxguidereadcounts[maxguidereadcounts>guidereadcutoff])
   datafilt<-guide_reads_per_cell[, c(intersect(cells_with_sufficient_guideguidereads,cells_with_sufficient_guideguidereads))]
